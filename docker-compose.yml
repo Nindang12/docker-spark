@@ -1,0 +1,25 @@
+services:
+  spark-master:
+    build: .
+    container_name: spark-master
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+    networks:
+      - spark-net
+
+  spark-worker:
+    build: .
+    container_name: spark-worker
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://192.168.80.52:7077
+    ports:
+      - "8081:8081"
+    network_mode: host
+
+networks:
+  spark-net:
+    driver: bridge
